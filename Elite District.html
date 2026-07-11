@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite District | سيرفر الحياة الواقعية</title>
+    <!-- خطوط جوجل وقنوات الأيقونات -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* الألوان المستوحاة من الشعار */
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #111827;
+            --accent-cyan: #00e5ff;
+            --accent-blue: #0088cc;
+            --accent-green: #10b981;
+            --accent-gold: #f59e0b;
+            --accent-heart: #ff2a5f;
+            --accent-discord: #5865F2;
+            --text-white: #ffffff;
+            --text-gray: #9ca3af;
+            --border-color: rgba(0, 229, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* الخلفية المتحركة للحياة الواقعية */
+        .background-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 10% 20%, rgba(0, 229, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 90% 80%, rgba(0, 136, 204, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* الهيدر والقائمة العلوية */
+        header {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--border-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: 0.3s ease;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-white);
+            background: rgba(0, 229, 255, 0.15);
+            box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.2);
+        }
+
+        /* زر الدعم في الهيدر */
+        .support-btn {
+            background: linear-gradient(135deg, var(--accent-heart), #d91b4b) !important;
+            color: #fff !important;
+            border-radius: 6px;
+            padding: 8px 16px !important;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(255, 42, 95, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        .support-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 42, 95, 0.7);
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--accent-cyan);
+        }
+
+        /* الأقسام والمحتوى */
+        .container {
+            max-width: 1200px;
+            margin: 120px auto 60px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .section.active-section {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* الواجهة الرئيسية */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.6) 0%, rgba(11, 15, 25, 0.8) 100%);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: var(--text-white);
+        }
+
+        .hero h1 span {
+            color: var(--accent-cyan);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* زر الديسكورد الفخم */
+        .discord-join-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--accent-discord), #404eed);
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 900;
+            box-shadow: 0 0 20px rgba(88, 101, 242, 0.4);
+            transition: 0.3s ease;
+        }
+
+        .discord-join-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(88, 101, 242, 0.7);
+        }
+
+        /* لوحات الميزات والأقسام */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 4px solid var(--accent-blue);
+            padding: 25px;
+            border-radius: 12px;
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-right-color: var(--accent-cyan);
+            box-shadow: 0 10px 20px rgba(0, 229, 255, 0.1);
+        }
+
+        .card-icon {
+            font-size: 35px;
+            color: var(--accent-cyan);
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+
+        /* قسم القوانين */
+        .laws-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .law-item {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .law-number {
+            background: var(--accent-cyan);
+            color: var(--bg-main);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 900;
+            font-size: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+        }
+
+        /* لافتات القطاعات */
+        .dept-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(0, 136, 204, 0.1);
+            border: 1px solid var(--accent-blue);
+        }
+
+        /* تصميم الإدارة العليا المبتكر */
+        .admin-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .admin-wrapper {
+            position: relative;
+            width: 260px;
+            height: 290px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            transition: 0.4s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .admin-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+        }
+
+        .admin-wrapper:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 15px 35px rgba(0, 229, 255, 0.2);
+        }
+
+        .admin-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1f2937, #374151);
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: var(--accent-cyan);
+            border: 3px solid rgba(0, 229, 255, 0.3);
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+
+        .admin-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--text-white);
+            margin-top: 5px;
+        }
+
+        .admin-rank {
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--accent-cyan);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 10px;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+        }
+
+        /* شاشات الهواتف المتجاوبة */
+        @media (max-width: 1100px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 74px;
+                right: 0;
+                width: 100%;
+                background: var(--bg-card);
+                flex-direction: column;
+                padding: 20px;
+                border-bottom: 2px solid var(--border-color);
+                gap: 15px;
+                align-items: stretch;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .burger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-glow"></div>
+
+    <!-- الهيدر ونظام التنقل -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved" style="color: var(--accent-cyan);"></i>
+                Elite <span>District</span>
+            </div>
+            <ul class="nav-links">
+                <li><a class="nav-btn active" onclick="switchSection('home', this)">الرئيسية</a></li>
+                <li><a class="nav-btn" onclick="switchSection('rules', this)">القوانين</a></li>
+                <li><a class="nav-btn" onclick="switchSection('police', this)">الشرطة</a></li>
+                <li><a class="nav-btn" onclick="switchSection('intel', this)">الاستخبارات</a></li>
+                <li><a class="nav-btn" onclick="switchSection('ems', this)">الـ EMS والطوارئ</a></li>
+                <li><a class="nav-btn" onclick="switchSection('justice', this)">وزارة العدل</a></li>
+                <li><a class="nav-btn" onclick="switchSection('gangs', this)">العصابات</a></li>
+                <li><a class="nav-btn" onclick="switchSection('staff', this)">الإدارة العليا</a></li>
+                <!-- زر الدعم المالي الرسمي -->
+                <li><a href="https://creators.sa/zayda1" target="_blank" class="support-btn"><i class="fa-solid fa-heart"></i> دعم السيرفر</a></li>
+            </ul>
+            <div class="burger" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- القسم الأول: القائمة الرئيسية -->
+        <div id="home" class="section active-section">
+            <div class="hero">
+                <h1>سيرفر الحياة الواقعية <span>Elite District</span></h1>
+                <p>مرحباً بك في سيرفر Elite District. نقدم لك تجربة فريدة، محاكاة واقعية متكاملة، وأنظمة أمنية وعسكرية وقضائية متطورة تضمن لك تجربة لعب احترافية وبدون انقطاع.</p>
+                
+                <!-- زر الانضمام لسيرفر الديسكورد -->
+                <a href="https://discord.gg/89CmbgV4Pn" target="_blank" class="discord-join-btn">
+                    <i class="fa-brands fa-discord"></i> انضم إلينا عبر ديسكورد
+                </a>
+            </div>
+            
+            <div class="grid-cards">
+                <div class="card" onclick="document.querySelectorAll('.nav-btn')[1].click()">
+                    <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <h3>دستور المقاطعة</h3>
+                    <p>بيئة لعب عادلة ومنظمة تضمن الحزامة والواقعية في شتى مجالات اللعب.</p>
+                </div>
+                <div class="card" onclick="document.querySelectorAll('.nav-btn')[4].click()">
+                    <div class="card-icon" style="color: var(--accent-green);"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <h3>هيئة الطوارئ الطبية EMS</h3>
+                    <p>رعاية طبية فائقة السرعة واستجابة ميدانية فورية لإنقاذ أرواح المواطنين.</p>
+                </div>
+                <div class="card" onclick="window.open('https://discord.gg/89CmbgV4Pn', '_blank')">
+                    <div class="card-icon" style="color: var(--accent-discord);"><i class="fa-brands fa-discord"></i></div>
+                    <h3>المجتمع الرسمي</h3>
+                    <p>تواصل مع بقية أعضاء ولاعبي النخبة، وتابع آخر التحديثات عبر الديسكورد.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم الثاني: القوانين -->
+        <div id="rules" class="section">
+            <div class="dept-header">
+                <h2><i class="fa-solid fa-book"></i> دستور وقوانين المقاطعة العامة</h2>
+                <p>الالتزام بالقوانين يضمن للجميع تجربة لعب مثالية وواقعية</p>
+            </div>
+            <div class="laws-container">
+                <div class="law-item">
+                    <div class="law-number">١</div>
+                    <div>
+                        <h3>الاحترام المتبادل</h3>
+                        <p>يمنع منعاً باتاً الإساءة لأي عضو أو لاعب داخل أو خارج اللعبة بكل أشكالها.</p>
+                    </div>
+                </div>
+                <div class="law-item">
+                    <div class="law-number">٢</div>
+                    <div>
+                        <h3>قانون الحياة الواقعية (RP)</h3>
+                        <p>يجب الحفاظ على قواعد التقمص والواقعية بشكل كامل، ويمنع الخروج عن الطابع الواقعي أثناء التفاعل.</p>
+                    </div>
+                </div>
+                <div class="law-item">
+                    <div class="law-number">٣</div>
+                    <div>
+                        <h3>مخالفة الأنظمة والركائز</h3>
+                        <p>تخريب السيناريوهات أو استخدام الثغرات البرمجية يؤدي مباشرة لاستبعادك من السيرفر.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم الثالث: قائمة الشرطة -->
+        <div id="police" class="section">
+            <div class="dept-header" style="background: rgba(0,100,255,0.08); border-color: #0066ff;">
+                <h2><i class="fa-solid fa-building-shield"></i> جهاز شرطة Elite District</h2>
+                <p>حماة الحق والعدالة في المقاطعة فرض الأمن وضبط المخالفين</p>
+            </div>
+            <div class="grid-cards">
+                <div class="card" style="border-right-color: #0066ff;">
+                    <div class="card-icon"><i class="fa-solid fa-person-military-pointing"></i></div>
+                    <h3>وحدات الدوريات والدعم</h3>
+                    <p>تأمين الشوارع والاستجابة للبلاغات والنداءات الطارئة على مدار الساعة.</p>
+                </div>
+                <div class="card" style="border-right-color: #0066ff;">
+                    <div class="card-icon"><i class="fa-solid fa-building-lock"></i></div>
+                    <h3>مكافحة الشغب والجرائم</h3>
+                    <p>السيطرة على البؤر الإجرامية وحماية المنشآت الحيوية في المدينة.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم الرابع: قطاع الاستخبارات والمهام الخاصة -->
+        <div id="intel" class="section">
+            <div class="dept-header" style="background: rgba(0, 229, 255, 0.05); border-color: var(--accent-cyan);">
+                <h2><i class="fa-solid fa-user-secret"></i> وكالة الاستخبارات العامة</h2>
+                <p>العمل السري، رصد التهديدات وتفكيك الشبكات الإجرامية بحذر تكتيكي</p>
+            </div>
+            <h3 style="margin: 30px 0 15px 0; color: var(--accent-cyan); border-right: 3px solid var(--accent-cyan); padding-right: 10px;">المهام الخاصة لوكالة الاستخبارات</h3>
+            <div class="grid-cards">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-car-rear"></i></div>
+                    <h3>وحدة المهام السريعة</h3>
+                    <p>المطاردات عالية الخطورة والتعامل الفوري التكتيكي مع الأهداف الحساسة والهاربة.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-user-ninja"></i></div>
+                    <h3>التسلل والاختراق</h3>
+                    <p>زرع عملاء داخل المنظمات الخارجة عن القانون لجمع الأدلة والبيانات الحساسة.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-wireframe-projection"></i></div>
+                    <h3>الرصد والتعقب الرقمي</h3>
+                    <p>مراقبة التحركات المشبوهة، رصد المواقع السرية للعصابات وإفشال مخططاتها.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم الخامس: قطاع الـ EMS -->
+        <div id="ems" class="section">
+            <div class="dept-header" style="background: rgba(16, 185, 129, 0.08); border-color: var(--accent-green);">
+                <h2><i class="fa-solid fa-heart-pulse" style="color: var(--accent-green);"></i> هيئة الطوارئ والخدمات الطبية EMS</h2>
+                <p>الاستجابة السريعة لإنقاذ الأرواح وتقديم الدعم الطبي الميداني والمتقدم</p>
+            </div>
+            <div class="grid-cards">
+                <div class="card" style="border-right-color: var(--accent-green);">
+                    <div class="card-icon" style="color: var(--accent-green);"><i class="fa-solid fa-truck-medical"></i></div>
+                    <h3>وحدة الإسعاف الميداني</h3>
+                    <p>تلبية بلاغات الحوادث الفورية وإصابات الشوارع ونقل المصابين بسرعة للمستشفى.</p>
+                </div>
+                <div class="card" style="border-right-color: var(--accent-green);">
+                    <div class="card-icon" style="color: var(--accent-green);"><i class="fa-solid fa-hospital"></i></div>
+                    <h3>غرفة الرعاية المركزة والعمليات</h3>
+                    <p>التعامل الاحترافي مع الإصابات البليغة، إنعاش المصابين وإجراء التدخلات الطبية الحرجة.</p>
+                </div>
+                <div class="card" style="border-right-color: var(--accent-green);">
+                    <div class="card-icon" style="color: var(--accent-green);"><i class="fa-solid fa-helicopter"></i></div>
+                    <h3>الإخلاء الطبي الجوي</h3>
+                    <p>الوصول للمناطق الجبلية، النائية، وتأمين الدعم الطبي السريع في المداهمات الكبرى.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم السادس: وزارة العدل -->
+        <div id="justice" class="section">
+            <div class="dept-header" style="background: rgba(245, 158, 11, 0.08); border-color: var(--accent-gold);">
+                <h2><i class="fa-solid fa-gavel" style="color: var(--accent-gold);"></i> وزارة العدل والسلطة القضائية</h2>
+                <p>حفظ الحقوق، الفصل في القضايا الجنائية وإرساء دعائم العدل والنزاهة في المجتمع</p>
+            </div>
+            <div class="grid-cards">
+                <div class="card" style="border-right-color: var(--accent-gold);">
+                    <div class="card-icon" style="color: var(--accent-gold);"><i class="fa-solid fa-scale-unbalanced-flip"></i></div>
+                    <h3>المحكمة العامة العليا</h3>
+                    <p>النظر في النزاعات الكبرى والجرائم المنظمة وإصدار الأحكام القضائية النهائية العادلة.</p>
+                </div>
+                <div class="card" style="border-right-color: var(--accent-gold);">
+                    <div class="card-icon" style="color: var(--accent-gold);"><i class="fa-solid fa-file-contract"></i></div>
+                    <h3>كتابة العدل والتوثيق</h3>
+                    <p>توثيق عقود الشركات، ترخيص صفقات العقارات وتوثيق شؤون المنظمات الرسمية قانونياً.</p>
+                </div>
+                <div class="card" style="border-right-color: var(--accent-gold);">
+                    <div class="card-icon" style="color: var(--accent-gold);"><i class="fa-solid fa-user-shield"></i></div>
+                    <h3>نقابة المحاماة والدفاع</h3>
+                    <p>توفير الدعم القانوني والدفاع عن المتهمين لضمان سير محاكمات عادلة ووفق الدستور.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم السابع: قائمة العصابات -->
+        <div id="gangs" class="section">
+            <div class="dept-header" style="background: rgba(220, 38, 38, 0.05); border-color: #dc2626;">
+                <h2><i class="fa-solid fa-skull"></i> شؤون المنظمات والعصابات</h2>
+                <p>الجانب المظلم للمقاطعة - القوة، النفوذ والسيطرة على التجارة والتهريب</p>
+            </div>
+            <div class="grid-cards">
+                <div class="card" style="border-right-color: #dc2626;">
+                    <div class="card-icon" style="color: #dc2626;"><i class="fa-solid fa-handfist"></i></div>
+                    <h3>عصابات المافيا والتهريب</h3>
+                    <p>المنظمات العائلية الكبرى التي تدير صفقات السلاح والمواد الممنوعة في الخفاء.</p>
+                </div>
+                <div class="card" style="border-right-color: #dc2626;">
+                    <div class="card-icon" style="color: #dc2626;"><i class="fa-solid fa-motorcycle"></i></div>
+                    <h3>عصابات الشوارع التكتيكية</h3>
+                    <p>مجموعات السيطرة على المناطق والأحياء الشعبية وفرض النفوذ الميداني بالقوة.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم الثامن: الإدارة العليا -->
+        <div id="staff" class="section">
+            <div class="dept-header">
+                <h2><i class="fa-solid fa-crown"></i> طاقم الإدارة العليا</h2>
+                <p>الهيكل القيادي المشرف على تطوير، تشغيل واستقرار سيرفر Elite District</p>
+            </div>
+            
+            <div class="admin-flex">
+                <!-- الرئيس التنفيذي الأول -->
+                <div class="admin-wrapper">
+                    <div class="admin-avatar">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div class="admin-name">48_f</div>
+                    <span class="admin-rank">الرئيس التنفيذي ومؤسس</span>
+                </div>
+
+                <!-- الرئيس التنفيذي الثاني بجانبه مباشرة -->
+                <div class="admin-wrapper">
+                    <div class="admin-avatar">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div class="admin-name">dw_wp</div>
+                    <span class="admin-rank">الرئيس التنفيذي ومؤسس</span>
+                </div>
+
+                <!-- المطور التقني -->
+                <div class="admin-wrapper">
+                    <div class="admin-avatar">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <div class="admin-name">المطور التقني</div>
+                    <span class="admin-rank" style="background: rgba(255, 255, 255, 0.1); color: #fff;">DEVELOPER</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- جافا سكريبت للتحكم الكامل بالتنقل -->
+    <script>
+        // دالة التبديل الذكي بين الأقسام
+        function switchSection(sectionId, element) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(sec => sec.classList.remove('active-section'));
+
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            const targetSection = document.getElementById(sectionId);
+            if(targetSection) {
+                targetSection.classList.add('active-section');
+            }
+            if(element) {
+                element.classList.add('active');
+            }
+
+            // إغلاق قائمة الجوال تلقائياً عند الضغط
+            const navLinks = document.querySelector('.nav-links');
+            if(navLinks && navLinks.classList.contains('show')) {
+                navLinks.classList.remove('show');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // تشغيل قائمة الجوال المتجاوبة
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            if(navLinks) {
+                navLinks.classList.toggle('show');
+            }
+        }
+    </script>
+</body>
+</html>
